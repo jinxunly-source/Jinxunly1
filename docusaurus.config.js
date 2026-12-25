@@ -1,4 +1,4 @@
-// @ts-check
+﻿// @ts-check
 // `@type` JSDoc annotations allow editor autocompletion and type checking
 // (when paired with `@ts-check`).
 // There are various equivalent ways to declare your Docusaurus config.
@@ -40,10 +40,10 @@ const config = {
   },
 
   // Set the production url of your site here
-  url: "https://www.aishort.top",
+  url: "https://jinxunly-source.github.io",
   // Set the /<baseUrl>/ pathname under which your site is served
   // For GitHub pages deployment, it is often '/<projectName>/'
-  baseUrl: "/",
+  baseUrl: "/Jinxunly1/",
 
   // app boot 时跑的 client modules（SPA 路由切换不重触发）。
   // aiReferralTracker 把 AI 引擎来源 referrer 推到 GTM dataLayer，让 GA4 能单独分组；
@@ -53,8 +53,8 @@ const config = {
 
   // GitHub pages deployment config.
   // If you aren't using GitHub pages, you don't need these.
-  organizationName: "rockbenben", // Usually your GitHub org/user name.
-  projectName: "ChatGPT-Shortcut", // Usually your repo name.
+  organizationName: "jinxunly-source", // Usually your GitHub org/user name.
+  projectName: "Jinxunly1", // Usually your repo name.
 
   onBrokenLinks: "warn",
 
