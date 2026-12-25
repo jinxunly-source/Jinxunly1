@@ -328,6 +328,11 @@ const config = {
             position: "left",
           },
           {
+            href: "/toolbox.html",
+            label: "AI 工具箱",
+            position: "left",
+          },
+          {
             to: "/community-prompts",
             label: "社区提示词",
             position: "left",
@@ -338,74 +343,13 @@ const config = {
             position: "left",
           },
           {
-            type: "dropdown",
-            label: "应用工具",
-            position: "left",
-            items: [
-              {
-                label: "AI 工具箱",
-                href: "https://tools.newzone.top/",
-              },
-              {
-                label: "AI 绘图提示词",
-                href: "https://prompt.newzone.top/",
-              },
-              {
-                label: "AI 思想家圆桌",
-                href: "https://talk.newzone.top/",
-              },
-              {
-                // 中/英双语站：zh-Hans / zh-Hant 落中文首页，其余 locale 落 /en/
-                type: "custom-locale-href",
-                label: "LLM 情报与免费 API",
-                zhHref: "https://free-llm-intel.aishort.top/",
-                enHref: "https://free-llm-intel.aishort.top/en/",
-              },
-              {
-                // 365 站只有中/英两语，显式传 ?lang= 覆盖浏览器语言检测（规则与 tools 站一致）
-                type: "custom-locale-href",
-                label: "365 开源项目",
-                zhHref: "https://365.aishort.top/?lang=zh",
-                enHref: "https://365.aishort.top/?lang=en",
-              },
-              {
-                label: "浏览器插件",
-                to: "/docs/extension",
-              },
-            ],
-          },
-          {
             to: "/feedback",
             label: "反馈建议",
             position: "left",
           },
-          // remove the language dropdown from the navbar (if you only have one language)
-          { type: "localeDropdown", position: "right" },
-          {
-            type: "dropdown",
-            label: "支持",
-            position: "right",
-            items: [
-              {
-                label: "Telegram",
-                href: "https://t.me/aishort_top",
-                className: "header-tg-link",
-              },
-              {
-                label: "Discord",
-                href: "https://discord.gg/PZTQfJ4GjX",
-                className: "header-discord-link",
-              },
-              {
-                label: "QQ 群",
-                href: "https://qm.qq.com/q/xBIoofc52w",
-                className: "header-qq-link",
-              },
-            ],
-          },
           {
             title: "GitHub",
-            href: "https://github.com/rockbenben/ChatGPT-Shortcut",
+            href: "https://github.com/jinxunly-source/Jinxunly1",
             position: "right",
             className: "header-github-link",
           },
