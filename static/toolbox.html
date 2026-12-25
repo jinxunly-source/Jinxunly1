@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>小编 AI 外挂 · 即抄即用的提示词工具箱</title>
+<style>
+  :root { --bg:#f6f7fb; --card:#fff; --main:#4f46e5; --main2:#7c3aed; --txt:#1f2330; --sub:#6b7280; --line:#e5e7eb; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:"PingFang SC","Microsoft YaHei",sans-serif; background:var(--bg); color:var(--txt); line-height:1.6; }
+  .wrap { max-width:960px; margin:0 auto; padding:24px 16px 80px; }
+  header { text-align:center; padding:28px 0 8px; }
+  header h1 { font-size:26px; background:linear-gradient(90deg,var(--main),var(--main2)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  header p { color:var(--sub); margin-top:6px; font-size:14px; }
+  .hero { background:linear-gradient(135deg,#eef2ff,#f5f3ff); border:1px solid #e0e7ff; border-radius:14px; padding:18px; margin:18px 0; font-size:14px; color:#3730a3; }
+  .tabs { display:flex; flex-wrap:wrap; gap:8px; margin:18px 0 14px; }
+  .tab { border:1px solid var(--line); background:var(--card); border-radius:999px; padding:6px 14px; font-size:13px; cursor:pointer; color:var(--sub); }
+  .tab.on { background:var(--main); border-color:var(--main); color:#fff; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px; margin-bottom:12px; }
+  .card .head { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+  .card h3 { font-size:15px; }
+  .tag { font-size:11px; color:var(--main); background:#eef2ff; border-radius:6px; padding:2px 8px; white-space:nowrap; }
+  .card .desc { color:var(--sub); font-size:13px; margin:6px 0 10px; }
+  pre { background:#0f172a; color:#e2e8f0; border-radius:10px; padding:12px; font-size:13px; white-space:pre-wrap; word-break:break-word; font-family:"SFMono-Regular",Consolas,monospace; }
+  .btn { border:none; border-radius:8px; padding:8px 14px; font-size:13px; cursor:pointer; background:var(--main); color:#fff; }
+  .btn.ghost { background:#fff; color:var(--main); border:1px solid var(--main); }
+  .btn:hover { opacity:.9; }
+  .gen { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px; margin-top:24px; }
+  .gen h2 { font-size:17px; margin-bottom:4px; }
+  .gen .sub { color:var(--sub); font-size:13px; margin-bottom:14px; }
+  .field { margin-bottom:12px; }
+  .field label { display:block; font-size:13px; margin-bottom:4px; color:var(--txt); }
+  .field input, .field textarea { width:100%; border:1px solid var(--line); border-radius:8px; padding:9px 10px; font-size:14px; font-family:inherit; }
+  .field textarea { min-height:72px; resize:vertical; }
+  .result { display:none; }
+  .result.show { display:block; }
+  .foot { text-align:center; color:#9ca3af; font-size:12px; margin-top:30px; }
+  .toast { position:fixed; left:50%; bottom:30px; transform:translateX(-50%); background:#111827; color:#fff; padding:9px 18px; border-radius:8px; font-size:13px; opacity:0; transition:.2s; pointer-events:none; }
+  .toast.show { opacity:1; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>小编 AI 外挂</h1>
+    <p>不写代码，也能用 AI 把活干完 · 打开就抄，当天见结果</p>
+  </header>
+  <div class="hero">
+    用法：点分类 → 把【】里的内容替换成你的真实信息 → 整段复制发给任意 AI（ChatGPT / 豆包 / 文心 / Kimi）。
+    也可以拉到最下面用「填空生成器」自动替换。
+  </div>
+
+  <div class="tabs" id="tabs"></div>
+  <div id="list"></div>
+
+  <div class="gen">
+    <h2>填空生成器</h2>
+    <div class="sub">选一条模板，填变量，自动生成定制好的提示词，一键复制。</div>
+    <div class="field">
+      <label>选择模板</label>
+      <select id="genSelect" style="width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:8px;font-size:14px;"></select>
+    </div>
+    <div id="genFields"></div>
+    <div class="result" id="genResult">
+      <pre id="genOut"></pre>
+      <button class="btn" onclick="copyText(getById('genOut').innerText)">复制结果</button>
+    </div>
+  </div>
+
+  <div class="foot">产品① · MVP 验证版 · 配套内容账号「小编的 AI 外挂」</div>
+</div>
+<div class="toast" id="toast">已复制</div>
+
+<script>
+var PROMPTS = [
+  {cat:'选题', title:'爆款选题', desc:'一次生成 10 个本周可做的选题', tpl:'你是资深新媒体选题策划。针对【平台】账号，主题是【领域】。请给我 10 个本周可做的选题，每个包含：标题、切入点、目标人群、为什么现在发。'},
+  {cat:'标题', title:'10 个标题', desc:'同一主题，两种风格的 10 个标题', tpl:'为文章/视频主题【一句话主题】写 10 个标题，要求：前 5 个偏「数字+利益点」，后 5 个偏「悬念/反差」，每个不超过 20 字。'},
+  {cat:'文案', title:'小红书种草文案', desc:'口语化、带 emoji、300 字内', tpl:'以【产品/主题】为对象，写一篇小红书种草笔记。要求：口语化、多用 emoji、开头 3 行抓人、分点列举、结尾带 5 个话题标签，正文 300 字内。'},
+  {cat:'口吻', title:'口吻改写（小编体）', desc:'把书面语改成人话', tpl:'把下面这段文字改写成【小红书/公众号/短视频脚本】口吻，保留原意，删掉书面腔和套话，句子变短，有画面感：\n【粘贴原文】'},
+  {cat:'文案', title:'公众号开头钩子', desc:'3 种开头，各 60 字内', tpl:'为文章《【标题】》写 3 个开头，每个 60 字内，分别用：①痛点提问式 ②反常识观点式 ③故事场景式。'},
+  {cat:'评论区', title:'评论区互动回复', desc:'5 个有人味的回复', tpl:'有人在我视频下评论：「【粘贴评论】」。请给我 5 个回复，要求：①不官方 ②有人味 ③引导继续互动 ④其中一个能自然带出「关注/主页」。'},
+  {cat:'周报', title:'周报生成', desc:'四段式，300 字内', tpl:'我是【岗位】。这周我做了这些事：【列 3-6 件】。请写成一份给领导看的周报，按「本周成果/数据/问题与风险/下周计划」四段，语气简洁专业，300 字内。'},
+  {cat:'数据', title:'数据复盘', desc:'找出好内容为什么好', tpl:'这是我这周的数据：阅读/播放【X】，点赞【X】，收藏【X】，涨粉【X】。请帮我做复盘：①表现最好的 1 条内容为什么好 ②最差的为什么差 ③下周 3 个可执行改进。'},
+  {cat:'做图', title:'配图提示词', desc:'生成可直接用于绘图的中文提示词', tpl:'我要一张【小红书封面/公众号头图】，主题是【主题】，风格【扁平插画/实拍质感/大字报】。请给我一段可直接用在 AI 绘图里的中文提示词，含构图、主体、色彩、文字排版要求。'},
+  {cat:'脚本', title:'短视频脚本', desc:'60 秒分镜，每段带口播', tpl:'主题【主题】，时长 60 秒，目标是【涨粉/带货/引流】。请输出分镜脚本：0-3s 钩子、3-15s 痛点、15-45s 方法演示、45-60s CTA，每段写出口播文案。'}
+];
+
+function getById(id){ return document.getElementById(id); }
+function showToast(){ var t=getById('toast'); t.classList.add('show'); setTimeout(function(){t.classList.remove('show');},1200); }
+
+function copyText(text){
+  function done(){ showToast(); }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done).catch(function(){ fallback(); });
+  } else { fallback(); }
+  function fallback(){
+    var ta=document.createElement('textarea'); ta.value=text; document.body.appendChild(ta);
+    ta.select(); try{ document.execCommand('copy'); done(); }catch(e){ alert('复制失败，请手动全选复制'); }
+    document.body.removeChild(ta);
+  }
+}
+
+var curCat='全部';
+function renderTabs(){
+  var cats=['全部']; PROMPTS.forEach(function(p){ if(cats.indexOf(p.cat)<0) cats.push(p.cat); });
+  var box=getById('tabs'); box.innerHTML='';
+  cats.forEach(function(c){
+    var b=document.createElement('button'); b.className='tab'+(c===curCat?' on':''); b.textContent=c;
+    b.onclick=function(){ curCat=c; renderTabs(); renderList(); };
+    box.appendChild(b);
+  });
+}
+
+function renderList(){
+  var box=getById('list'); box.innerHTML='';
+  var items=PROMPTS.filter(function(p){ return curCat==='全部' || p.cat===curCat; });
+  items.forEach(function(p){
+    var card=document.createElement('div'); card.className='card';
+    var head=document.createElement('div'); head.className='head';
+    var h=document.createElement('h3'); h.textContent=p.title;
+    var tag=document.createElement('span'); tag.className='tag'; tag.textContent=p.cat;
+    head.appendChild(h); head.appendChild(tag);
+    var desc=document.createElement('div'); desc.className='desc'; desc.textContent=p.desc;
+    var pre=document.createElement('pre'); pre.textContent=p.tpl;
+    var btn=document.createElement('button'); btn.className='btn'; btn.style.marginTop='10px'; btn.textContent='一键复制';
+    btn.onclick=function(){ copyText(p.tpl); };
+    card.appendChild(head); card.appendChild(desc); card.appendChild(pre); card.appendChild(btn);
+    box.appendChild(card);
+  });
+}
+
+function renderGenSelect(){
+  var sel=getById('genSelect'); sel.innerHTML='';
+  PROMPTS.forEach(function(p,i){
+    var o=document.createElement('option'); o.value=i; o.textContent=p.cat+' · '+p.title; sel.appendChild(o);
+  });
+  sel.onchange=renderGenFields;
+  renderGenFields();
+}
+
+function renderGenFields(){
+  var idx=parseInt(getById('genSelect').value,10);
+  var p=PROMPTS[idx];
+  var box=getById('genFields'); box.innerHTML='';
+  getById('genResult').classList.remove('show');
+  var vars=p.tpl.match(/【([^】]+)】/g)||[];
+  if(vars.length===0){
+    var b=document.createElement('button'); b.className='btn'; b.textContent='直接生成';
+    b.onclick=function(){ fillOut(); }; box.appendChild(b); return;
+  }
+  vars.forEach(function(v){
+    var name=v.replace(/【|】/g,'');
+    var f=document.createElement('div'); f.className='field';
+    var label=document.createElement('label'); label.textContent=name;
+    var input=document.createElement('input'); input.setAttribute('data-var',name);
+    if(name.indexOf('原文')>=0 || name.indexOf('评论')>=0 || name.indexOf('列 3-6')>=0){
+      input=document.createElement('textarea'); input.setAttribute('data-var',name);
+    }
+    f.appendChild(label); f.appendChild(input); box.appendChild(f);
+  });
+  var b=document.createElement('button'); b.className='btn'; b.textContent='生成提示词';
+  b.onclick=fillOut; box.appendChild(b);
+}
+
+function fillOut(){
+  var idx=parseInt(getById('genSelect').value,10);
+  var tpl=PROMPTS[idx].tpl;
+  var inputs=getById('genFields').querySelectorAll('[data-var]');
+  inputs.forEach(function(inp){ tpl=tpl.split('【'+inp.getAttribute('data-var')+'】').join(inp.value||('【'+inp.getAttribute('data-var')+'】')); });
+  getById('genOut').innerText=tpl;
+  getById('genResult').classList.add('show');
+}
+
+renderTabs();
+renderList();
+renderGenSelect();
+</script>
+</body>
+</html>
