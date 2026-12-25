@@ -1,4 +1,4 @@
-/**
+﻿/**
  * 首页共享实现 —— 由 src/pages/index.tsx 与 i18n/<locale>/docusaurus-plugin-content-pages/index.tsx
  * 共 18 个薄壳页面复用，模式与 PromptPage（prompt 详情页薄壳）一致。
  *
@@ -1040,7 +1040,7 @@ export default function HomePage({ defaultFavorData, defaultOtherData }: HomeDat
           name: SITE_NAME,
           alternateName: ["ChatGPT Shortcut", "AI Short"],
           logo: { "@type": "ImageObject", url: `${siteConfig.url}/img/logo.png`, width: 200, height: 200 },
-          sameAs: ["https://github.com/rockbenben/ChatGPT-Shortcut"],
+          sameAs: ["https://github.com/jinxunly-source/Jinxunly1"],
         },
         {
           "@type": "SoftwareApplication",
