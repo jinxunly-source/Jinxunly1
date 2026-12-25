@@ -1,0 +1,351 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>小编 AI 外挂 · 30+ 新媒体提示词工具箱</title>
+<style>
+  :root{
+    --bg:#0b1020; --bg2:#131a2e; --card:rgba(255,255,255,.04); --card2:rgba(255,255,255,.07);
+    --line:rgba(255,255,255,.09); --txt:#eef2ff; --sub:#9aa6c4; --main:#6366f1; --main2:#a855f7;
+    --accent:#fbbf24; --ok:#34d399; --lock:#f59e0b;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"PingFang SC","Microsoft YaHei",-apple-system,sans-serif;background:var(--bg);color:var(--txt);line-height:1.7;overflow-x:hidden}
+  body::before{content:"";position:fixed;inset:0;background:
+    radial-gradient(600px 400px at 15% -10%,rgba(99,102,241,.18),transparent 60%),
+    radial-gradient(700px 500px at 110% 10%,rgba(168,85,247,.15),transparent 60%),
+    radial-gradient(500px 400px at 50% 110%,rgba(251,191,36,.07),transparent 60%);
+    pointer-events:none;z-index:0}
+  .wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:0 20px 80px}
+  /* nav */
+  .nav{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);background:rgba(11,16,32,.72);border-bottom:1px solid var(--line)}
+  .nav-inner{max-width:1080px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between}
+  .logo{font-weight:800;font-size:17px;display:flex;align-items:center;gap:8px}
+  .logo .dot{width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg,var(--main),var(--main2));box-shadow:0 0 12px var(--main)}
+  .nav-btn{display:inline-block;padding:8px 16px;border-radius:10px;background:linear-gradient(135deg,var(--main),var(--main2));color:#fff;font-size:14px;font-weight:700;text-decoration:none;box-shadow:0 4px 18px rgba(99,102,241,.35)}
+  /* hero */
+  .hero{padding:64px 0 36px;text-align:center}
+  .badge{display:inline-block;font-size:12px;color:#ffd68a;background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.25);border-radius:999px;padding:5px 14px;margin-bottom:20px}
+  .hero h1{font-size:clamp(28px,5vw,44px);line-height:1.25;letter-spacing:.5px}
+  .grad{background:linear-gradient(100deg,#818cf8,#c084fc,#fbbf24);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero .sub{color:var(--sub);margin-top:14px;font-size:16px}
+  .stats{display:flex;justify-content:center;gap:14px;margin-top:30px;flex-wrap:wrap}
+  .stats div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 22px;min-width:110px}
+  .stats b{display:block;font-size:26px;background:linear-gradient(135deg,#fff,#c7d2fe);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .stats span{font-size:12px;color:var(--sub)}
+  /* tabs */
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:34px 0 20px;justify-content:center}
+  .tab{border:1px solid var(--line);background:var(--card);color:var(--sub);padding:8px 16px;border-radius:999px;font-size:14px;cursor:pointer;transition:.2s}
+  .tab:hover{color:var(--txt);border-color:rgba(129,140,248,.4)}
+  .tab.on{background:linear-gradient(135deg,var(--main),var(--main2));color:#fff;border-color:transparent;font-weight:700}
+  /* grid */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+  .card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;backdrop-filter:blur(8px);transition:transform .2s,border-color .2s}
+  .card:hover{transform:translateY(-3px);border-color:rgba(129,140,248,.35)}
+  .card.free{border-color:rgba(52,211,153,.25);background:linear-gradient(180deg,rgba(52,211,153,.06),var(--card))}
+  .card.lock .body{filter:blur(7px);opacity:.35;pointer-events:none;user-select:none}
+  .card-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+  .card-title{font-size:16px;font-weight:700}
+  .tag{font-size:11px;padding:3px 9px;border-radius:999px;background:rgba(129,140,248,.14);color:#a5b4fc;flex-shrink:0}
+  .tag.free{background:rgba(52,211,153,.14);color:#6ee7b7}
+  .tag.lock{background:rgba(245,158,11,.14);color:#fcd34d}
+  .card-desc{font-size:13px;color:var(--sub);margin-bottom:12px}
+  .card pre{white-space:pre-wrap;word-break:break-word;background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:13px;color:#dbe3ff;line-height:1.65;max-height:150px;overflow:auto}
+  .card .example{font-size:12px;color:#8b96b8;margin-top:10px;padding:8px 10px;border-left:2px solid var(--main);background:rgba(99,102,241,.06);border-radius:6px}
+  .card .tip{font-size:12px;color:#b8a26a;margin-top:8px}
+  .card-foot{margin-top:14px;display:flex;gap:8px}
+  .btn{flex:1;text-align:center;border:none;border-radius:10px;padding:10px;font-size:14px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block;transition:.2s}
+  .btn.main{background:linear-gradient(135deg,var(--main),var(--main2));color:#fff}
+  .btn.main:hover{box-shadow:0 6px 20px rgba(99,102,241,.4)}
+  .btn.ghost{background:transparent;border:1px solid var(--line);color:#c7d2fe}
+  .btn.lockbtn{background:linear-gradient(135deg,#f59e0b,#fbbf24);color:#1f1300}
+  .lockmask{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;z-index:5}
+  .lockmask .ic{font-size:30px}
+  .lockmask .t{font-size:15px;font-weight:800;color:#fcd34d}
+  .lockmask .d{font-size:12px;color:var(--sub);padding:0 24px;text-align:center}
+  /* gen */
+  .gen{margin-top:44px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px}
+  .gen h2{font-size:19px;margin-bottom:6px}
+  .gen .gsub{font-size:13px;color:var(--sub);margin-bottom:16px}
+  .gen-row{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+  .gen select{flex:1;min-width:200px;background:#0f1526;border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:11px;font-size:14px}
+  .field{width:100%;margin-bottom:12px}
+  .field label{display:block;font-size:13px;color:var(--sub);margin-bottom:6px}
+  .field input,.field textarea{width:100%;background:#0f1526;border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:11px;font-size:14px;font-family:inherit}
+  .field textarea{min-height:70px;resize:vertical}
+  .gen-out{display:none;margin-top:16px}
+  .gen-out.show{display:block}
+  .gen-out pre{white-space:pre-wrap;background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:12px;padding:14px;font-size:14px;color:#dbe3ff}
+  .toast{position:fixed;left:50%;bottom:40px;transform:translateX(-50%) translateY(20px);background:#1e293b;border:1px solid var(--line);color:#fff;padding:10px 20px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:50}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  footer{text-align:center;color:#5b6683;font-size:12px;margin-top:50px;line-height:2}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="nav"><div class="nav-inner">
+    <div class="logo"><span class="dot"></span>小编 AI 外挂</div>
+    <a class="nav-btn" href="https://jsjform.com/f/jr6m3a" target="_blank" rel="noopener">⚡ 9.9 解锁全部</a>
+  </div></header>
+
+  <section class="hero">
+    <span class="badge">新媒体小编 · 打开就能抄</span>
+    <h1>新媒体小编的<br><span class="grad">AI 提示词工具箱</span></h1>
+    <p class="sub">不用研究提示词，填空 → 生成 → 复制，当天见结果</p>
+    <div class="stats">
+      <div><b>30+</b><span>垂直场景提示词</span></div>
+      <div><b>9</b><span>大工作场景</span></div>
+      <div><b>3</b><span>条免费试用</span></div>
+    </div>
+  </section>
+
+  <nav class="tabs" id="tabs"></nav>
+  <section class="grid" id="grid"></section>
+
+  <section class="gen" id="genSection">
+    <h2>🆓 免费生成器</h2>
+    <p class="gsub">先试试这 3 条免费模板：填空 → 生成定制提示词 → 复制去用。想要全套 30 条？点右上角解锁。</p>
+    <div class="gen-row">
+      <select id="genSelect"></select>
+    </div>
+    <div id="genFields" style="margin-top:16px"></div>
+    <div class="gen-out" id="genOutWrap">
+      <pre id="genOut"></pre>
+      <button class="btn main" style="margin-top:12px" onclick="copyGen()">复制这段提示词</button>
+    </div>
+  </section>
+
+  <footer>
+    小编 AI 外挂 · 30+ 新媒体提示词，打开就能抄<br>
+    免费 3 条体验 · 9.9 解锁全套 · 一次购买后续更新免费
+  </footer>
+</div>
+<div class="toast" id="toast">已复制 ✓</div>
+<script>var PROMPTS=[
+{cat:'标题',title:'10 个标题（双风格）',free:true,
+ desc:'数字利益点 + 悬念反差两种风格，一次出 10 个',
+ tpl:'为文章/视频主题【一句话主题】写 10 个标题，要求：前 5 个偏「数字+利益点」，后 5 个偏「悬念/反差」，每个不超过 20 字。拒绝空泛形容词，每个标题都要让人想点开。',
+ example:'输入：主题=小编用AI提效 → 《小编每天省2小时的5个AI用法》《还在熬夜写文案？AI三分钟搞定了》',
+ tip:'标题写完读三遍，删掉任何看不懂、无画面感的词。'},
+{cat:'口吻',title:'小编体改写',free:true,
+ desc:'把书面语、官腔改成人人都能读懂的小编体',
+ tpl:'把下面这段文字改写成新媒体小编口吻，要求：①保留原意 ②删掉书面腔和套话 ③句子变短 ④有画面感、能让人读下去：\n【粘贴原文】',
+ example:'输入：一段官方通知 → "为提升工作效率"改成"让大伙少加班"',
+ tip:'小编体检验标准：念出声来，卡壳的地方就是还没改顺。'},
+{cat:'周报',title:'周报生成',free:true,
+ desc:'成果/数据/风险/计划四段式，一次成型',
+ tpl:'我是【岗位】。这周我做了这些事：【列 3-6 件】。请写成一份给领导看的周报，按「本周成果/关键数据/问题与风险/下周计划」四段，语气简洁专业，300 字内。',
+ example:'输入：岗位=新媒体运营，做了选题/发文/复盘 → 四段式周报，可直接粘贴',
+ tip:'把"做了X"写成"做了X，带来Y"，领导只关心结果。'},
+{cat:'搜索流量',title:'小红书搜索词选题',free:false,
+ desc:'从小红书用户"搜什么"倒推选题，抢占搜索流量',
+ tpl:'我的账号定位是【账号定位】。请从"用户会搜什么"倒推 10 个选题：①先列出这个领域用户最常搜的 10 个问题/关键词 ②每个关键词对应一个选题 ③每个选题含标题（埋搜索词）和切入角度。要求：选搜索量大但内容竞争小的词。',
+ example:'输入：定位=新媒体运营干货 → 关键词"周报怎么写""公众号怎么涨粉"倒推选题',
+ tip:'小红书冷启动靠搜索，选"有人搜但没人写好"的关键词。'},
+{cat:'搜索流量',title:'标题+正文+标签三处埋词',free:false,
+ desc:'把搜索关键词埋进标题、正文、标签三处，提升搜索曝光',
+ tpl:'我的选题是【选题】，目标关键词是【关键词】。请帮我做搜索优化：①标题（必须含关键词）②正文前 3 行自然带入关键词及同义词 ③5 个话题标签（1 个核心词 + 4 个长尾词）。要求：埋词要自然，不被判堆砌。',
+ example:'输入：关键词=AI写文案 → 标题《用AI写文案的5个隐藏技巧》+正文自然带"AI文案""AI写作"',
+ tip:'标题放核心词、正文放同义词、标签放长尾词，三层埋词最稳。'},
+{cat:'搜索流量',title:'长尾关键词库',free:false,
+ desc:'一个主题生成 30+ 长尾搜索词，建立自己的选题词库',
+ tpl:'围绕【核心主题】，请生成 30 个长尾搜索词，分 5 类：①新手疑问型 ②对比选择型 ③场景痛点型 ④工具方法型 ⑤避坑型。每个词标注：搜索意图和竞争程度（高/中/低）。',
+ example:'输入：核心主题=AI提效 → 如"AI写周报会被发现吗"(避坑型/低竞争)',
+ tip:'长尾词库是选题的弹药库，每周从里面挑词做内容。'},
+{cat:'合规避坑',title:'去 AI 味改写',free:false,
+ desc:'让 AI 写的内容读不出 AI 味，过检测、有温度',
+ tpl:'下面这段内容可能是 AI 写的，请帮我改成"真人写的"感觉：①删掉"首先/其次/总之"等模板词 ②把排比句改成长短不齐的句子 ③加入 1-2 处个人化的口语或小瑕疵 ④保持原意：\n【粘贴内容】',
+ example:'输入：AI生成的一段种草文 → 删掉"综上所述"，加入"说实话我也踩过坑"',
+ tip:'AI味三大特征：排比整齐、词藻堆砌、没有具体细节，逐一破掉。'},
+{cat:'合规避坑',title:'避限流词替换',free:false,
+ desc:'把可能触发限流的词换成安全表达，保住流量',
+ tpl:'下面这段内容里可能有容易触发平台限流的词（绝对化用语、诱导互动、夸大承诺等），请帮我：①标出有风险的词 ②逐一给出安全替换方案 ③保持原意和语气：\n【粘贴内容】',
+ example:'输入："史上最强""保证涨粉10万" → 替换为"很能打""持续更新实测"',
+ tip:'绝对化用语、诱导点赞收藏、夸大收益，是三大限流重灾区。'},
+{cat:'合规避坑',title:'多平台合规适配',free:false,
+ desc:'同一内容按各平台 2026 规则改写成合规版本',
+ tpl:'下面是我想发的内容：【粘贴内容】。请分别输出适配 4 个平台的版本：①小红书（口语+emoji+避导流词）②抖音（口播化+AI内容标注提示）③公众号（书面化+可带转化）④视频号（温和+正能量）。每版标注该平台最需要注意的 1 条规则。',
+ example:'输入：一篇产品推广 → 小红书版删"加我微信"，改成"主页有惊喜"',
+ tip:'2026 各平台对 AI 内容和导流的规则差异大，一稿多发必须改。'},{cat:'爆款拆解',title:'对标账号拆解',free:false,
+ desc:'拆解对标账号的定位、选题、变现，找到可抄的路径',
+ tpl:'我的对标账号是【账号名称/链接】，它在【平台】做到【粉丝数】。请帮我拆解：①它的目标人群 ②爆款选题规律（列 3 条）③标题/封面共性 ④变现方式 ⑤我能借鉴但做出差异的 3 个点。要求：拆逻辑不抄内容。',
+ example:'输入：对标某AI工具博主 → "它靠实测对比起号，我可以做小编视角的实测"',
+ tip:'抄竞品抄公式不抄内容，学它的选题结构，换成你的场景。'},
+{cat:'爆款拆解',title:'爆款公式提取',free:false,
+ desc:'把一条爆款拆成可复制的结构公式',
+ tpl:'这是一条爆款内容的完整文案：【粘贴爆款文案】。请帮我拆解：①它的钩子结构（前3秒/开头写了什么）②内容框架（怎么一步步推进）③情绪节奏 ④结尾引导。然后总结成一条"可复制的公式"，并给 2 个套用公式的新选题。',
+ example:'输入：一条10w+笔记 → 拆出"痛点提问→方法清单→结果展示→引导评论"公式',
+ tip:'爆款拆解要拆"为什么让人停下来"，而不是拆表面用词。'},
+{cat:'爆款拆解',title:'评论区挖需求',free:false,
+ desc:'从对标账号评论区挖出用户真实需求，变成选题',
+ tpl:'下面是对标账号【账号名】几条内容的评论区摘录：【粘贴评论】。请帮我：①归纳用户最集中的 5 个疑问/抱怨/需求 ②每个需求对应 1 个可做的选题 ③标注哪个需求最痛、最值得先做。',
+ example:'输入：评论区一堆"怎么变现""AI写的会被发现吗" → 提炼出避坑、变现类选题',
+ tip:'评论区是免费的选题库和需求调研，比任何工具都真实。'},
+{cat:'私域转化',title:'私信转化话术',free:false,
+ desc:'把"要模板"的路人，转成加微信/进私域',
+ tpl:'有人私信/评论说「【对方原话】」。请给我 3 条回复，目的：①先给一点价值 ②自然引导到加微信/看主页 ③不硬广、不卑不亢。每条回复 60 字内。',
+ example:'输入："模板能发我吗" → "可以！完整版我整理在主页了，点链接就能领3条，加微信还有更新提醒"',
+ tip:'私域转化公式：先给一点 + 再给理由 + 指条明路，三步缺一不可。'},
+{cat:'私域转化',title:'加微信后首聊破冰',free:false,
+ desc:'加微信后的第一段话，建立信任、不吓跑人',
+ tpl:'我通过【引流内容】吸引到一位用户，对方加了微信，备注是【备注信息】。请帮我写 3 版开场白：①自我介绍版 ②直接给价值版 ③提问需求版。要求：像真人、不推销、把对话往下带。',
+ example:'输入：备注"领提示词" → "你好呀～发你3条免费完整版👇 另外你主要是做小红书还是公众号？我按场景再给你配2条"',
+ tip:'破冰核心：先兑现承诺给价值，再问需求，别一上来就卖。'},
+{cat:'私域转化',title:'朋友圈成交文案',free:false,
+ desc:'不发广告感的朋友圈，晒结果、带转化',
+ tpl:'帮我写 3 条朋友圈文案，主题是【主题】，目的是【卖产品/晒成果/建人设】。要求：①没有硬广感 ②像真实生活分享 ③带 1 个钩子 ④每条 80 字内 ⑤给配图建议。',
+ example:'输入：主题=AI提效包，目的=卖 → "今天用AI写了3篇文案早下班，同事追着要模板"',
+ tip:'朋友圈先晒结果和场景，产品放评论区，硬广必被屏蔽。'},
+{cat:'一鱼多吃',title:'一稿多平台改写',free:false,
+ desc:'一篇内容改写成小红书/抖音/公众号/视频号四个版本',
+ tpl:'下面是我想发的核心内容：【粘贴内容】。请改写成 4 个版本：①小红书（口语+emoji+短句）②抖音口播稿（30-60秒，带钩子）③公众号（书面+结构完整）④视频号（温和+正能量）。每版保持核心信息，但按平台调性重写。',
+ example:'输入：一篇AI周报教程 → 小红书拆成清单，抖音做成30秒口播，公众号写成完整教程',
+ tip:'一鱼多吃不是复制粘贴，是按平台调性重新包装，效率翻4倍。'},
+{cat:'一鱼多吃',title:'长文拆短视频',free:false,
+ desc:'把一篇文章拆成 5 条短视频，榨干内容价值',
+ tpl:'下面是一篇文章：【粘贴文章】。请帮我拆成 5 条短视频脚本，要求：①每条独立成篇、可单独发 ②每条都有 3 秒钩子 ③覆盖文章的不同角度 ④结尾引导关注或看主页合集。',
+ example:'输入：一篇"AI提效10招"长文 → 拆成"选题/标题/文案/周报/做图"5条视频',
+ tip:'长文拆视频是内容复利，一篇顶五天的更新量。'},
+{cat:'一鱼多吃',title:'多平台封面/标题适配',free:false,
+ desc:'同一内容适配各平台封面风格和标题套路',
+ tpl:'我要发的内容是【内容主题】。请为 3 个平台分别设计：①小红书封面（3:4，大字报风格，给文字和配色）②抖音封面（9:16，信息点前置）③公众号头图（2.35:1，简洁）。每个配 2 个标题。',
+ example:'输入：主题=AI提效 → 小红书"大字+对比"，抖音"钩子字+表情"，公众号"金句+留白"',
+ tip:'封面是流量的门面，各平台尺寸和审美不一样，不能一套图通用。'},
+{cat:'数据诊断',title:'内容复盘',free:false,
+ desc:'从数据里找出哪条内容为什么好、为什么差',
+ tpl:'这是我这周的数据：阅读/播放【X】，点赞【X】，收藏【X】，转发【X】，涨粉【X】。请帮我复盘：①表现最好的 1 条为什么好（拆标题/开头/选题）②最差的为什么差 ③下周 3 个可执行的改进。只看收藏率、转发率、涨粉率。',
+ example:'输入：各条数据 → "带数字的标题收藏率高出3倍，下周多做清单体"',
+ tip:'复盘只看三个率：收藏率、转发率、涨粉率，播放量最没参考价值。'},
+{cat:'数据诊断',title:'账号体检',free:false,
+ desc:'像顾问一样给账号做整体诊断',
+ tpl:'我的账号是【平台+定位】，目前粉丝【X】，发了【X】条，近期数据【描述】。请帮我做一次账号诊断：①定位是否清晰 ②内容有没有形成系列 ③视觉/人设是否统一 ④给出最该改的 3 件事。',
+ example:'输入：小红书，粉丝200，发30条 → "内容太杂，建议聚焦AI提效单一垂类"',
+ tip:'先问"用户一眼知不知道你是干嘛的"，这是所有问题的根。'},
+{cat:'数据诊断',title:'竞品分析',free:false,
+ desc:'拆解竞品的爆款逻辑，找到自己的差异化位置',
+ tpl:'我的竞品是【账号名称/链接】，它近期数据最好的是【内容方向】。请帮我拆解：①目标人群 ②爆款选题规律 ③标题/封面共性 ④我能借鉴但做出差异的 3 个点。',
+ example:'输入：竞品某AI工具博主 → "它靠实测对比，我做小编视角的实测"',
+ tip:'抄竞品抄逻辑不抄内容，学它的选题公式，换成你的场景。'},
+{cat:'创作进阶',title:'小红书种草笔记',free:false,
+ desc:'口语化、带 emoji、能种草的完整笔记',
+ tpl:'以【产品/主题】为对象，写一篇小红书种草笔记。要求：①口语化、像朋友分享 ②多用 emoji ③开头 3 行抓人 ④分点列举 3-5 个亮点 ⑤结尾带 5 个话题标签 ⑥正文 300 字内。',
+ example:'输入：产品=小编AI提效包 → 开头《谁懂啊！写文案再也不用熬到凌晨了😭》',
+ tip:'种草核心是"我用了什么、得到什么结果"，不是"这个产品很好"。'},
+{cat:'创作进阶',title:'公众号推文',free:false,
+ desc:'带结构的完整推文框架，可直接填充',
+ tpl:'帮我写一篇公众号推文，主题是【主题】，目标读者是【读者】，想达成的动作是【引导关注/转发/购买】。请输出：①标题 ②开头钩子 ③正文 3 个小标题及每段要点 ④金句收尾 ⑤引导动作。语气【专业/轻松/犀利】。',
+ example:'输入：主题=AI周报模板，读者=打工人 → 正文按"痛点-方法-演示-福利"展开',
+ tip:'公众号正文先搭框架再填字，比从头硬写快一倍还不跑题。'},
+{cat:'创作进阶',title:'产品卖点文案',free:false,
+ desc:'把产品功能翻译成用户听得懂的利益点',
+ tpl:'我的产品是【产品】，功能是【功能列表】。请把这些功能翻译成 5 个用户利益点，每个格式：①一句话利益点 ②对应解决的痛点 ③使用场景举例。要求：不说参数，只说"你能得到什么"。',
+ example:'输入：功能=30条提示词+一键复制 → "打开就能抄，不用研究怎么写提示词"',
+ tip:'卖点公式：不是"我有什么"，而是"你能省什么/得到什么"。'},
+{cat:'脚本',title:'口播短视频脚本',free:false,
+ desc:'60 秒口播脚本，钩子/痛点/方法/CTA 全结构',
+ tpl:'主题【主题】，时长 60 秒，目标是【涨粉/引流】。请输出分镜脚本：①0-3s 钩子 ②3-15s 痛点 ③15-45s 方法演示（分步骤）④45-60s CTA。每段写出口播文案和画面建议。',
+ example:'输入：主题=AI写周报，目标=引流 → 钩子"还在憋周报的，这条能救你"',
+ tip:'口播脚本每个镜头只讲一件事，信息太密观众记不住。'},
+{cat:'脚本',title:'带货短视频脚本',free:false,
+ desc:'带转化钩子的带货脚本，不硬广',
+ tpl:'我要做一条带货短视频，产品是【产品】，价格是【价格】，卖点是【卖点】。请输出脚本：①3s 钩子（场景痛点）②产品演示（解决过程）③效果对比 ④促单话术。要求：不像广告，像推荐。',
+ example:'输入：产品=AI提效包，9.9 → 钩子"写文案写到凌晨2点的，举个手"',
+ tip:'带货脚本先演"没它多惨"，再演"有它多爽"，最后给行动指令。'},
+{cat:'脚本',title:'剧情短视频脚本',free:false,
+ desc:'带反转的小剧情脚本，适合涨粉',
+ tpl:'帮我写一个 30 秒剧情脚本，主题是【主题】，要有反转，角色是【角色设定】。请输出：①前 5s 铺垫 ②中段冲突 ③结尾反转 ④一句点题字幕。每段写对白和画面。',
+ example:'输入：主题=同事用AI摸鱼 → 反转"领导也在用AI检查你的周报"',
+ tip:'剧情反转要短平快，铺垫别超 5 秒，否则划走。'},
+{cat:'做图',title:'小红书封面提示词',free:false,
+ desc:'生成可直接用于 AI 绘图的中文封面提示词',
+ tpl:'我要一张小红书封面，主题是【主题】，风格是【扁平插画/实拍质感/大字报】。请给我一段可直接用在 AI 绘图里的中文提示词，要求：①描述构图 ②主体 ③配色 ④标题文字和排版位置 ⑤留出文字安全区。',
+ example:'输入：主题=AI提效，风格=大字报 → "居中大标题+荧光色块+工作场景插画"',
+ tip:'做图提示词一定要写明"文字排版"，否则 AI 会把字写乱。'},
+{cat:'做图',title:'公众号头图提示词',free:false,
+ desc:'公众号首图/封面，2.35:1 比例适配',
+ tpl:'我要一张公众号头图，主题是【主题】，想要的感觉是【专业/温暖/科技感】。请输出 AI 绘图提示词：①明确 2.35:1 横图构图 ②主体元素 ③色彩氛围 ④如有文字请说明字体位置。',
+ example:'输入：主题=周报模板，感觉=专业 → "深蓝渐变背景+报表元素+简洁线条"',
+ tip:'公众号头图留白要够，别让元素顶到边缘，手机端会裁切。'},
+{cat:'做图',title:'信息图提示词',free:false,
+ desc:'把文字内容做成信息图的绘图提示词',
+ tpl:'我要把【内容要点】做成一页信息图。请给我 AI 绘图提示词，要求：①确定信息层级（大标题/小标题/要点）②每块的图标元素 ③配色和留白 ④竖版构图。并附带文字排版建议。',
+ example:'输入：内容=AI提效的5个方法 → 5个图标区块+标题层级的完整构图',
+ tip:'信息图先列信息层级再让 AI 画，一次给全要素比反复改省事。'},
+];
+
+var UNLOCK_URL='https://jsjform.com/f/jr6m3a';
+function $(id){return document.getElementById(id)}
+function toast(msg){var t=$('toast');t.textContent=msg||'已复制 ✓';t.classList.add('show');setTimeout(function(){t.classList.remove('show')},1200)}
+function copyText(text){function ok(){toast()}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(ok).catch(function(){fallback()})}else{fallback()}function fallback(){var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');ok()}catch(e){alert('复制失败，请手动全选复制')}document.body.removeChild(ta)}}
+
+var curCat='全部';
+function renderTabs(){
+  var cats=['全部'];PROMPTS.forEach(function(p){if(cats.indexOf(p.cat)<0)cats.push(p.cat)});
+  var box=$('tabs');box.innerHTML='';
+  cats.forEach(function(c){
+    var b=document.createElement('button');b.className='tab'+(c===curCat?' on':'');b.textContent=c;
+    b.onclick=function(){curCat=c;renderTabs();renderGrid()};box.appendChild(b);
+  });
+}
+
+function escapeHtml(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+
+function renderGrid(){
+  var box=$('grid');box.innerHTML='';
+  var items=PROMPTS.filter(function(p){return curCat==='全部'||p.cat===curCat});
+  items.forEach(function(p,i){
+    var idx=PROMPTS.indexOf(p);
+    var card=document.createElement('div');card.className='card'+(p.free?' free':' lock');
+    var head='<div class="card-head"><div class="card-title">'+escapeHtml(p.title)+'</div><span class="tag '+(p.free?'free':'lock')+'">'+(p.free?'🆓 免费':'🔒 付费')+'</span></div>';
+    var desc='<div class="card-desc">'+escapeHtml(p.desc)+'</div>';
+    var body='<div class="body"><pre>'+escapeHtml(p.tpl)+'</pre><div class="example">💡 示例：'+escapeHtml(p.example)+'</div><div class="tip">🔥 技巧：'+escapeHtml(p.tip)+'</div></div>';
+    if(p.free){
+      var foot='<div class="card-foot"><button class="btn main" onclick="copyPrompt('+idx+')">一键复制</button><button class="btn ghost" onclick="useGen('+idx+')">填空生成</button></div>';
+      card.innerHTML=head+desc+body+foot;
+    }else{
+      var mask='<div class="lockmask"><div class="ic">🔒</div><div class="t">9.9 解锁完整提示词</div><div class="d">含：场景说明 + 示例输入输出 + 进阶技巧</div><a class="btn lockbtn" href="'+UNLOCK_URL+'" target="_blank" rel="noopener" style="width:70%;margin-top:6px">立即解锁</a></div>';
+      card.innerHTML=head+desc+body+mask;
+    }
+    box.appendChild(card);
+  });
+}
+
+function copyPrompt(i){copyText(PROMPTS[i].tpl)}
+
+// ---- 免费生成器（仅免费3条）----
+var FREE=PROMPTS.map(function(p,i){return {i:i,p:p}}).filter(function(x){return x.p.free});
+function renderGenSelect(){
+  var sel=$('genSelect');sel.innerHTML='';
+  FREE.forEach(function(x){var o=document.createElement('option');o.value=x.i;o.textContent=x.p.cat+' · '+x.p.title;sel.appendChild(o)});
+  sel.onchange=renderGenFields;renderGenFields();
+}
+function renderGenFields(){
+  var idx=parseInt($('genSelect').value,10);var p=PROMPTS[idx];
+  var box=$('genFields');box.innerHTML='';$('genOutWrap').classList.remove('show');
+  var vars=p.tpl.match(/【([^】]+)】/g)||[];
+  if(vars.length===0){var b=document.createElement('button');b.className='btn main';b.textContent='直接生成';b.onclick=fillOut;box.appendChild(b);return}
+  vars.forEach(function(v){
+    var name=v.replace(/【|】/g,'');
+    var f=document.createElement('div');f.className='field';
+    var lab=document.createElement('label');lab.textContent=name;
+    var inp;
+    if(name.indexOf('原文')>=0||name.indexOf('评论')>=0||name.indexOf('列')>=0){inp=document.createElement('textarea');inp.rows=3}else{inp=document.createElement('input')}
+    inp.setAttribute('data-var',name);f.appendChild(lab);f.appendChild(inp);box.appendChild(f);
+  });
+  var b=document.createElement('button');b.className='btn main';b.style.width='100%';b.textContent='✨ 生成定制提示词';b.onclick=fillOut;box.appendChild(b);
+}
+function fillOut(){
+  var idx=parseInt($('genSelect').value,10);var tpl=PROMPTS[idx].tpl;
+  var inputs=$('genFields').querySelectorAll('[data-var]');
+  inputs.forEach(function(inp){tpl=tpl.split('【'+inp.getAttribute('data-var')+'】').join(inp.value||('【'+inp.getAttribute('data-var')+'】'))});
+  $('genOut').innerText=tpl;$('genOutWrap').classList.add('show');
+  $('genOutWrap').scrollIntoView({behavior:'smooth',block:'center'});
+}
+function copyGen(){copyText($('genOut').innerText)}
+function useGen(i){$('genSelect').value=i;renderGenFields();$('genSection').scrollIntoView({behavior:'smooth'})}
+
+renderTabs();renderGrid();renderGenSelect();
+</script>
+</body>
+</html>
