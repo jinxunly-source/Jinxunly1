@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
@@ -70,38 +70,14 @@
     <div class="sub">一杯奶茶钱 · 一次购买 · 后续更新免费</div>
   </div>
 
-  <button class="btn" onclick="buy()">立即购买 ¥9.9</button>
-  <button class="btn ghost" onclick="scrollForm()">不确定？先免费登记，领 3 条完整版</button>
-
-  <div class="form" id="form">
-    <h2>内测意向登记（不付费）</h2>
-    <div class="field"><label>微信号 / 手机号</label><input id="contact" placeholder="方便把完整版发给你"></div>
-    <div class="field"><label>你最想用 AI 解决哪件事？</label><input id="need" placeholder="例如：每天写 3 篇小红书文案"></div>
-    <button class="btn" onclick="submitForm()">登记，领 3 条完整版</button>
-    <div class="ok" id="ok">✅ 已登记！我会在 24 小时内通过你留的方式联系，并发送完整版。</div>
-    <div class="tip">* MVP 验证期：登记仅用于确认需求和发送内容，不作他用。</div>
-  </div>
-
+  <button class="btn" onclick="goForm()">立即购买 ¥9.9</button>
+  <button class="btn ghost" onclick="goForm()">不确定？先免费登记，领 3 条完整版</button>
   <div class="foot">产品② · 预售落地页 · 配套账号「小编的 AI 外挂」</div>
 </div>
 
 <script>
-function buy(){
-  alert('MVP 验证版：支付通道待接入。\n\n当前动作：复制你的微信号发给意向用户，或先完成下方免费登记。\n\n（跑通第一单后，再接微信支付/小报童等收款）');
-  scrollForm();
-}
-function scrollForm(){
-  var f=document.getElementById('form'); f.scrollIntoView({behavior:'smooth'});
-  document.getElementById('contact').focus();
-}
-function submitForm(){
-  var c=document.getElementById('contact').value.trim();
-  var n=document.getElementById('need').value.trim();
-  if(!c){ alert('请先填写微信号或手机号'); return; }
-  var list=[]; try{ list=JSON.parse(localStorage.getItem('leads')||'[]'); }catch(e){ list=[]; }
-  list.push({contact:c, need:n, time:new Date().toISOString()});
-  localStorage.setItem('leads', JSON.stringify(list));
-  document.getElementById('ok').classList.add('show');
+function goForm(){
+  window.open('https://jsjform.com/f/jr6m3a', '_blank');
 }
 </script>
 </body>
