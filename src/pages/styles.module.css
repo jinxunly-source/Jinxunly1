@@ -1,0 +1,352 @@
+/**
+ * Copyright (c) Facebook, Inc. and its affiliates.
+ *
+ * This source code is licensed under the MIT license found in the
+ * LICENSE file in the root directory of this source tree.
+ */
+
+/* Hero Section — compact workbench header with breathing room below */
+.heroSection {
+  padding: 28px 0 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+.heroSection::before {
+  content: "";
+  position: absolute;
+  top: -20%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  height: 115%;
+  background: radial-gradient(ellipse 65% 65% at 50% 45%, var(--ifm-color-primary-lightest) 0%, transparent 70%);
+  opacity: 0.08;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.heroTitle {
+  margin: 0 0 6px;
+  font-size: 32px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  color: var(--ifm-color-content);
+}
+
+/* Filter Container */
+.filterSection {
+  padding-top: 8px;
+  margin-bottom: 16px;
+}
+
+.collectionSection {
+  margin-top: 16px;
+}
+
+.communityToolbar {
+  margin-bottom: 20px;
+}
+
+.communitySearchWrap {
+  flex: 1;
+  min-width: 240px;
+}
+
+@media (max-width: 767px) {
+  .heroSection {
+    padding: 6px 0 10px;
+  }
+  /* 手机导航栏已有站名，首页标题仍供读屏按标题导航。 */
+  .heroTitle {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .heroActions {
+    padding-inline: 16px;
+  }
+  .filterSection {
+    padding-top: 6px;
+    margin-bottom: 12px;
+  }
+  .collectionSection {
+    margin-top: 0;
+    padding-top: 2px;
+  }
+  .homeMain {
+    margin-top: 8px !important;
+    padding-bottom: 52px;
+  }
+  .communityToolbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px !important;
+    margin-bottom: 14px;
+  }
+  .communityToolbar :global(.ant-segmented) {
+    width: 100%;
+    padding: 3px;
+  }
+  .communityToolbar :global(.ant-segmented-group) {
+    width: 100%;
+  }
+  .communityToolbar :global(.ant-segmented-item) {
+    flex: 1;
+    min-width: 0;
+  }
+  .communityToolbar :global(.ant-segmented-item-label) {
+    min-height: 30px;
+    line-height: 30px;
+    padding-inline: 10px;
+    font-size: 13px;
+  }
+  .communitySearchWrap {
+    width: 100%;
+    min-width: 0;
+  }
+}
+.filterBar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.filterMetaRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-height: 24px;
+}
+
+/* Filter tag row — desktop flows inline, mobile scrolls horizontally with pinned "more" button */
+.filterRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.checkboxList {
+  display: contents;
+}
+
+.moreTagsWrap {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+}
+
+.moreTagsBtn {
+  font-size: 12.5px;
+  color: var(--site-color-tag-selected-text);
+}
+
+@media (max-width: 767px) {
+  .showcaseFavorite {
+    padding-bottom: 0.1rem;
+  }
+
+  .filterRow:not(.filterRowExpanded) {
+    flex-wrap: nowrap;
+    gap: 6px;
+  }
+
+  .checkboxList:not(.checkboxListExpanded) {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 8px;
+    overflow-x: auto;
+    padding-block: 2px;
+    padding-inline-end: 4px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .checkboxListFadeEnd {
+    mask-image: linear-gradient(to right, #000 calc(100% - 20px), transparent);
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 20px), transparent);
+  }
+
+  .checkboxListFadeStart {
+    mask-image: linear-gradient(to right, transparent, #000 16px);
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 16px);
+  }
+
+  .checkboxListFadeBoth {
+    mask-image: linear-gradient(to right, transparent, #000 16px, #000 calc(100% - 20px), transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 16px, #000 calc(100% - 20px), transparent);
+  }
+
+  :global(html[dir="rtl"]) .checkboxListFadeEnd {
+    mask-image: linear-gradient(to left, #000 calc(100% - 20px), transparent);
+    -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 20px), transparent);
+  }
+
+  :global(html[dir="rtl"]) .checkboxListFadeStart {
+    mask-image: linear-gradient(to left, transparent, #000 16px);
+    -webkit-mask-image: linear-gradient(to left, transparent, #000 16px);
+  }
+
+  :global(html[dir="rtl"]) .checkboxListFadeBoth {
+    mask-image: linear-gradient(to left, transparent, #000 16px, #000 calc(100% - 20px), transparent);
+    -webkit-mask-image: linear-gradient(to left, transparent, #000 16px, #000 calc(100% - 20px), transparent);
+  }
+
+  .checkboxList:not(.checkboxListExpanded)::-webkit-scrollbar {
+    display: none;
+  }
+
+  .filterRowExpanded {
+    flex-wrap: wrap;
+  }
+
+  .filterRowOverflow:not(.filterRowExpanded) .moreTagsWrap {
+    padding-inline-start: 4px;
+    border-inline-start: 1px solid var(--site-color-hairline);
+  }
+
+  .moreTagsBtn {
+    height: 34px;
+    padding-inline: 8px;
+  }
+}
+
+.checkboxListItem {
+  user-select: none;
+  white-space: nowrap;
+  height: auto;
+  margin: 0;
+}
+
+/* "All" pill button matching ShowcaseTagSelect pill */
+.allTagPill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 14px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+  color: var(--ifm-color-content-secondary);
+  background-color: var(--ifm-background-surface-color);
+  border: 1px solid var(--site-color-hairline);
+  transition:
+    color 0.14s var(--site-motion-emphasized),
+    background-color 0.14s var(--site-motion-emphasized),
+    border-color 0.14s var(--site-motion-emphasized);
+}
+
+.allTagPill:hover {
+  color: var(--ifm-color-content);
+  border-color: color-mix(in srgb, var(--ifm-color-content) 22%, transparent);
+  background-color: var(--site-color-preview-bg);
+}
+
+.allTagPillActive {
+  color: var(--site-color-tag-selected-text);
+  background-color: var(--site-color-tag-selected-bg);
+  border-color: var(--site-color-tag-selected-border);
+}
+
+.allTagPillActive:hover {
+  color: var(--site-color-tag-selected-text);
+  background-color: rgba(var(--ifm-color-primary-rgb), 0.16);
+  border-color: var(--site-color-tag-selected-border);
+}
+
+@media (max-width: 767px) {
+  .allTagPill {
+    padding: 6px 14px;
+  }
+}
+
+.showcaseFavorite {
+  padding: 0;
+}
+
+.showcaseFavoriteHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.showcaseFavoriteHeader > h2,
+.showcaseFavoriteHeader > h3 {
+  margin: 0;
+}
+
+.svgIconFavoriteXs,
+.svgIconFavorite {
+  color: var(--site-color-svg-icon-favorite);
+}
+
+.svgIconFavoriteXs {
+  font-size: 0.95rem;
+  margin-left: 0;
+}
+
+.svgIconFavorite {
+  margin-left: 0;
+}
+
+/* Card enter animation for newly loaded cards */
+@keyframes cardFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.cardEnter {
+  animation: cardFadeIn 0.32s var(--site-motion-emphasized) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cardEnter {
+    animation-duration: 0.06s;
+  }
+}
+
+/* Defer rendering calculations for off-screen cards (Modern Web Guidance) */
+.cardDeferred {
+  content-visibility: auto;
+  contain-intrinsic-size: auto none auto 220px;
+}
+
+.levelBadgeLink {
+  text-decoration: none;
+  transition:
+    border-color 0.15s var(--site-motion-emphasized),
+    background-color 0.15s var(--site-motion-emphasized);
+}
+
+.levelBadgeLink:hover {
+  text-decoration: none;
+  border-color: color-mix(in srgb, var(--level-accent) 48%, transparent) !important;
+  background: color-mix(in srgb, var(--level-accent) 14%, transparent) !important;
+}
+
+.levelBadgeLink:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}

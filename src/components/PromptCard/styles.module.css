@@ -1,0 +1,299 @@
+/* Prompt Card — 柔和工作台卡片体系 */
+.showcaseCard {
+  height: 100%;
+  color: var(--ant-color-text, var(--ifm-color-content));
+  font-family: var(--ant-font-family, inherit);
+  font-size: var(--ant-font-size, 14px);
+  line-height: var(--ant-line-height, 1.57143);
+  border-radius: 12px;
+  border: 1px solid var(--site-color-hairline);
+  background-color: var(--ifm-background-surface-color);
+  box-shadow: var(--site-shadow-xs);
+  display: flex;
+  flex-direction: column;
+  contain: layout paint;
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 0.16s var(--site-motion-emphasized),
+    border-color 0.16s var(--site-motion-emphasized),
+    box-shadow 0.16s var(--site-motion-emphasized);
+}
+
+.showcaseCard[role="button"] {
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .showcaseCard:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--site-shadow-md);
+  }
+}
+
+.dragHandle {
+  cursor: grab;
+  touch-action: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--site-color-text-tertiary);
+  padding: 4px 6px 4px 2px;
+  margin: 0 2px 0 -2px;
+  border-radius: 6px;
+}
+
+.dragHandle:active {
+  cursor: grabbing;
+}
+
+.showcaseCard:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .showcaseCard,
+  .showcaseCard:hover {
+    transform: none;
+    transition: none;
+  }
+}
+
+/* 卡片主内容区（与全宽 footer 分离，避免双层 padding 导致分隔线悬空） */
+.cardContent {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 18px 18px 14px;
+  gap: 8px;
+  min-height: 0;
+}
+
+/* 有 remark 时正文与摘要之间以极淡虚线分隔，保持卡片通透可读 */
+.promptBodyAfterRemark {
+  min-height: 0;
+  margin-top: 2px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--site-color-hairline);
+}
+
+/* 卡片底部全宽单行操作栏 */
+.cardFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 16px;
+  min-height: 44px;
+  border-top: 1px solid var(--site-color-hairline);
+  background-color: transparent;
+}
+
+.cardFooter :global(.ant-btn) {
+  border-radius: 8px;
+  min-width: 30px;
+  height: 30px;
+  color: var(--ifm-color-content-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    background-color 0.14s var(--site-motion-emphasized),
+    color 0.14s var(--site-motion-emphasized);
+}
+
+.cardFooter :global(.ant-btn:hover) {
+  background-color: rgba(var(--ifm-color-primary-rgb), 0.08);
+  color: var(--site-color-tag-selected-text);
+}
+
+.cardFooter :global(.ant-btn-dangerous) {
+  color: var(--site-color-text-tertiary);
+}
+
+.cardFooter :global(.ant-btn-dangerous:hover) {
+  background-color: rgba(255, 77, 79, 0.08);
+  color: var(--site-color-error-text);
+}
+
+/* Title link cascade */
+.showcaseCardLink {
+  color: var(--site-color-card-title, var(--ifm-color-content)) !important;
+  text-decoration: none;
+  transition: color 0.12s var(--site-motion-emphasized);
+  padding: 3px 0;
+}
+
+.showcaseCard:hover a.showcaseCardLink:hover {
+  color: var(--site-color-tag-selected-text) !important;
+  text-decoration: underline !important;
+}
+
+.svgIconFavorite {
+  margin-inline-end: 0.5rem;
+  color: var(--site-color-svg-icon-favorite);
+}
+
+/* 纯 CSS 多行省略（替代 antd Typography ellipsis 的 ResizeObserver + getBoundingClientRect 重排） */
+.clampLines {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.clamp2 {
+  -webkit-line-clamp: 2;
+}
+
+.clamp3 {
+  -webkit-line-clamp: 3;
+}
+
+.clamp4 {
+  -webkit-line-clamp: 4;
+}
+
+.cardTitle {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.4;
+  color: var(--site-color-card-title, var(--ifm-color-content));
+}
+
+/* 普通块级包装：隔离外层 flex 容器，防止 -webkit-box 被 blockify 导致 line-clamp 失效 */
+.remarkWrap {
+  display: block;
+  min-width: 0;
+}
+
+.cardRemark {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--site-color-remark-text);
+}
+
+.cardBody {
+  margin: 0;
+}
+
+.cardBodyMuted {
+  color: var(--site-color-text-tertiary);
+  font-size: 12.5px;
+  line-height: 1.68;
+}
+
+.cardBodyPrimary {
+  color: var(--ifm-color-content-secondary);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.cardStat {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--site-color-text-tertiary);
+  font-family: var(--site-font-mono);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  transition: color 0.12s var(--site-motion-emphasized);
+}
+
+.cardOwnerName {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.cardTag {
+  display: inline-block;
+  padding: 1px 8px;
+  border: 0;
+  border-radius: 6px;
+  font: inherit;
+  font-size: 11px;
+  line-height: 20px;
+  letter-spacing: 0.01em;
+  color: var(--ifm-color-content-secondary);
+  background: var(--site-color-preview-bg);
+}
+
+.cardTag[data-muted="true"] {
+  color: var(--site-color-text-tertiary);
+}
+
+button.cardTag {
+  cursor: pointer;
+}
+
+.cardTag[aria-pressed="true"] {
+  color: var(--site-color-tag-selected-text);
+  background: var(--site-color-tag-selected-bg);
+}
+
+.cardTag:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: -2px;
+}
+
+/* Tabular mono for numbers */
+.showcaseCard :global(.ant-statistic-content) {
+  font-family: var(--site-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Card hover subtle wake-up for source link & passive icons inside card content */
+.cardContent :global(.anticon) {
+  transition: color 0.12s var(--site-motion-emphasized);
+}
+
+.showcaseCard:hover .cardContent :global(.anticon),
+.showcaseCard:hover .cardStat {
+  color: var(--site-color-tag-selected-text) !important;
+}
+
+/* ▼ 在 downvotes === 0 时弱化为 icon-only */
+.cardVoteIconOnly {
+  opacity: 0.6;
+  transition: opacity 0.12s var(--site-motion-emphasized);
+}
+
+.cardVoteIconOnly:hover {
+  opacity: 1;
+}
+
+@media (max-width: 767px) {
+  .cardContent {
+    padding: 14px 14px 12px;
+    gap: 6px;
+  }
+
+  .dragHandle {
+    padding: 6px 8px 6px 4px;
+    margin: -2px 2px -2px -4px;
+  }
+
+  .cardFooter {
+    padding: 1px 8px;
+    min-height: 44px;
+  }
+
+  .cardFooter :global(.ant-btn) {
+    min-width: 44px;
+    height: 44px;
+    font-size: 15px;
+  }
+
+  button.cardTag {
+    min-height: 32px;
+  }
+}

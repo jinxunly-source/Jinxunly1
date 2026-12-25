@@ -1,0 +1,44 @@
+/* Ant Design Tag.CheckableTag — soft rounded workbench pills */
+.tagSelect {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    color 0.14s var(--site-motion-emphasized),
+    background-color 0.14s var(--site-motion-emphasized),
+    border-color 0.14s var(--site-motion-emphasized);
+  color: var(--ifm-color-content-secondary);
+  background-color: var(--ifm-background-surface-color);
+  border: 1px solid var(--site-color-hairline);
+}
+
+.tagSelect:hover {
+  color: var(--ifm-color-content) !important;
+  border-color: color-mix(in srgb, var(--ifm-color-content) 22%, transparent) !important;
+  background-color: var(--site-color-preview-bg) !important;
+}
+
+.tagSelectChecked {
+  color: var(--site-color-tag-selected-text);
+  background-color: var(--site-color-tag-selected-bg);
+  border-color: var(--site-color-tag-selected-border);
+}
+
+.tagSelectChecked:hover {
+  color: var(--site-color-tag-selected-text) !important;
+  background-color: rgba(var(--ifm-color-primary-rgb), 0.16) !important;
+  border-color: var(--site-color-tag-selected-border) !important;
+}
+
+@media (max-width: 767px) {
+  .tagSelect {
+    padding: 6px 14px;
+  }
+}

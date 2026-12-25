@@ -1,0 +1,296 @@
+.filterBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.tagRow,
+.tagList,
+.tagActions {
+  display: contents;
+}
+
+.expandTagsBtn {
+  display: none;
+}
+
+.segLabel {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.segIcon {
+  flex-shrink: 0;
+}
+
+.segText {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.tagPill {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex-shrink: 0;
+  white-space: nowrap;
+  margin: 0;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.5;
+  border: 1px solid var(--site-color-hairline);
+  background: var(--ifm-background-surface-color);
+  color: var(--ifm-color-content-secondary);
+  transition:
+    color 0.14s var(--site-motion-emphasized),
+    background-color 0.14s var(--site-motion-emphasized),
+    border-color 0.14s var(--site-motion-emphasized);
+}
+
+.tagPill:hover {
+  color: var(--ifm-color-content);
+  border-color: color-mix(in srgb, var(--ifm-color-content) 22%, transparent);
+  background: var(--site-color-preview-bg);
+}
+
+.tagPillSelected {
+  border-color: var(--site-color-tag-selected-border);
+  background: var(--site-color-tag-selected-bg);
+  color: var(--site-color-tag-selected-text);
+}
+
+.tagPillSelected:hover {
+  color: var(--site-color-tag-selected-text);
+  border-color: var(--site-color-tag-selected-border);
+  background: rgba(var(--ifm-color-primary-rgb), 0.16);
+}
+
+.tagDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.tagLabel {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 180px;
+}
+
+.filterBar .manageTagsBtn {
+  height: 29px;
+  padding: 0 11px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  color: var(--site-color-text-tertiary);
+  border: 1px dashed var(--site-color-hairline);
+  flex-shrink: 0;
+}
+
+.filterBar .manageTagsBtn:hover {
+  color: var(--site-color-tag-selected-text);
+  border-color: var(--site-color-tag-selected-border);
+  background: var(--site-color-tag-selected-bg);
+}
+
+@media (max-width: 767px) {
+  .filterBar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .filterBar .typeSegmented {
+    width: 100%;
+    padding: 0;
+    background: transparent;
+    border-radius: 0;
+    box-shadow: inset 0 -1px 0 var(--site-color-hairline);
+  }
+
+  .filterBar .typeSegmented :global(.ant-segmented-group) {
+    width: 100%;
+  }
+
+  .filterBar .typeSegmented :global(.ant-segmented-item) {
+    flex: 1;
+    min-width: 0;
+    border-radius: 0;
+    color: var(--ifm-color-content-secondary);
+  }
+
+  .filterBar .typeSegmented :global(.ant-segmented-item-selected) {
+    background: transparent;
+    color: var(--site-color-tag-selected-text);
+    font-weight: 600;
+    box-shadow: inset 0 -2px 0 var(--ifm-color-primary);
+  }
+
+  .filterBar .typeSegmented :global(.ant-segmented-item-selected-text) {
+    color: var(--site-color-tag-selected-text);
+    font-weight: 600;
+  }
+
+  .filterBar .typeSegmented :global(.ant-segmented-thumb) {
+    background: transparent;
+    border-radius: 0;
+    padding: 0;
+    box-shadow: inset 0 -2px 0 var(--ifm-color-primary);
+  }
+
+  .filterBar .typeSegmented :global(.ant-segmented-item-label) {
+    min-height: 34px;
+    line-height: 34px;
+    padding-inline: 8px;
+    font-size: 13px;
+    overflow: hidden;
+  }
+
+  .tagRow {
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 6px;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .tagRowExpanded {
+    flex-wrap: wrap;
+  }
+
+  .tagRowEmpty {
+    justify-content: flex-start;
+  }
+
+  .tagList {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 6px;
+    overflow-x: auto;
+    padding-block: 2px;
+    padding-inline-end: 4px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .tagListFadeEnd {
+    mask-image: linear-gradient(to right, #000 calc(100% - 20px), transparent);
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 20px), transparent);
+  }
+
+  .tagListFadeStart {
+    mask-image: linear-gradient(to right, transparent, #000 16px);
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 16px);
+  }
+
+  .tagListFadeBoth {
+    mask-image: linear-gradient(to right, transparent, #000 16px, #000 calc(100% - 20px), transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 16px, #000 calc(100% - 20px), transparent);
+  }
+
+  :global(html[dir="rtl"]) .tagListFadeEnd {
+    mask-image: linear-gradient(to left, #000 calc(100% - 20px), transparent);
+    -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 20px), transparent);
+  }
+
+  :global(html[dir="rtl"]) .tagListFadeStart {
+    mask-image: linear-gradient(to left, transparent, #000 16px);
+    -webkit-mask-image: linear-gradient(to left, transparent, #000 16px);
+  }
+
+  :global(html[dir="rtl"]) .tagListFadeBoth {
+    mask-image: linear-gradient(to left, transparent, #000 16px, #000 calc(100% - 20px), transparent);
+    -webkit-mask-image: linear-gradient(to left, transparent, #000 16px, #000 calc(100% - 20px), transparent);
+  }
+
+  .tagList::-webkit-scrollbar {
+    display: none;
+  }
+
+  .tagListExpanded {
+    display: contents;
+  }
+
+  .tagActions {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .tagRowOverflow:not(.tagRowExpanded) .tagActions {
+    padding-inline-start: 6px;
+    border-inline-start: 1px solid var(--site-color-hairline);
+  }
+
+  .tagPill {
+    padding: 5px 11px;
+  }
+
+  .tagLabel {
+    max-width: 132px;
+  }
+
+  .filterBar .expandTagsBtn {
+    display: inline-flex;
+    width: 32px;
+    min-width: 32px;
+    height: 32px;
+    padding-inline: 0;
+    border-radius: 999px;
+    font-size: 12px;
+    color: var(--ifm-color-content-secondary);
+    border: 1px solid var(--site-color-hairline);
+    background: var(--ifm-background-surface-color);
+    flex-shrink: 0;
+  }
+
+  .filterBar .expandTagsBtn:hover,
+  .filterBar .expandTagsBtnActive {
+    color: var(--site-color-tag-selected-text);
+    border-color: var(--site-color-tag-selected-border);
+    background: var(--site-color-tag-selected-bg);
+  }
+
+  .filterBar .manageTagsBtn {
+    height: 32px;
+    padding-inline: 10px;
+  }
+
+  .tagRow:not(.tagRowEmpty) .manageTagsBtn {
+    width: 32px;
+    min-width: 32px;
+    padding-inline: 0;
+    gap: 0;
+  }
+
+  .tagRow:not(.tagRowEmpty) .manageTagsLabel {
+    display: none;
+  }
+}
+
+@media (max-width: 360px) {
+  .segIcon {
+    display: none;
+  }
+}

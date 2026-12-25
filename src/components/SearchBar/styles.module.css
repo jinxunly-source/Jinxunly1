@@ -1,0 +1,113 @@
+/**
+ * SearchBar custom styles for antd Input component.
+ */
+
+.searchInput {
+  margin-inline-start: auto;
+  width: 340px;
+  max-width: 100%;
+}
+
+.searchInput :global(.ant-input-affix-wrapper) {
+  border-radius: 10px;
+  height: 36px;
+  padding-inline: 12px 8px;
+  border-color: var(--site-color-hairline);
+  background: var(--ifm-background-surface-color);
+  box-shadow: var(--site-shadow-xs);
+  transition:
+    border-color 0.16s var(--site-motion-emphasized),
+    box-shadow 0.16s var(--site-motion-emphasized),
+    background-color 0.16s var(--site-motion-emphasized);
+}
+
+.searchInput :global(.ant-input-affix-wrapper:hover) {
+  border-color: var(--ifm-color-emphasis-300);
+}
+
+.searchInput :global(.ant-input-affix-wrapper:focus),
+.searchInput :global(.ant-input-affix-wrapper-focused) {
+  border-color: var(--site-color-tag-selected-border);
+  box-shadow: 0 0 0 3px rgba(var(--ifm-color-primary-rgb), 0.14);
+}
+
+.searchInput :global(.ant-input) {
+  background: transparent;
+  font-family: inherit;
+  font-size: 13.5px;
+  caret-color: var(--site-color-tag-selected-text);
+}
+
+.searchInput :global(.ant-input)::placeholder {
+  color: var(--site-color-text-tertiary);
+}
+
+.searchIcon {
+  color: var(--site-color-text-tertiary);
+  font-size: 15px;
+  margin-inline-end: 4px;
+  transition: color 0.16s var(--site-motion-emphasized);
+}
+
+.searchInput :global(.ant-input-affix-wrapper-focused) .searchIcon {
+  color: var(--site-color-tag-selected-text);
+}
+
+.searchInput :global(.ant-btn) {
+  color: var(--site-color-text-tertiary);
+}
+
+.searchInput :global(.ant-btn:hover) {
+  color: var(--site-color-tag-selected-text);
+}
+
+.searchInput :global(.ant-input-clear-icon:hover) {
+  color: var(--site-color-tag-selected-text) !important;
+}
+
+.kbdHint {
+  font-family: var(--site-font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  line-height: 1.4;
+  color: var(--site-color-text-tertiary);
+  border: 1px solid var(--site-color-hairline);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  padding: 1px 6px;
+  margin-inline-end: 4px;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.searchInput :global(.ant-input-affix-wrapper-focused) .kbdHint {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .searchInput {
+    margin-inline-start: 0;
+    width: 100%;
+  }
+
+  .searchInput :global(.ant-input-affix-wrapper) {
+    height: 42px;
+    border-radius: 11px;
+    padding-inline: 14px 6px;
+  }
+
+  .searchInput :global(.ant-input) {
+    font-size: 16px;
+  }
+
+  .searchInput :global(.ant-btn) {
+    min-width: 36px;
+    height: 36px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .searchInput :global(.ant-input-affix-wrapper) {
+    transition: none;
+  }
+}
